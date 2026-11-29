@@ -3,29 +3,36 @@
 
 let dimX = 256;
 let dimY = 256;
+let bStep = 200;
 function setup() {
   createCanvas(dimX * 2, dimY * 2);
   noStroke();
   background(0);
 }
 function draw() {
-  draw_rgb({ x0: 0, y0: 0, r: 0, g: 0, b: 0 }, ([r, g, b]) => {
+  draw_rgb({ x0: 0, y0: 0 }, ([r, g, b]) => {
     fill(r, g, b);
   });
-  draw_rgb({ x0: 256, y0: 0, r: 0, g: 0, b: 0 }, ([b, r, g]) => {
-    fill(r, g, b);
+  draw_rgb({ x0: 256, y0: 0 }, ([r, g, b]) => {
+    fill(r, g, b + bStep);
+    // fill(r, g, (b + bStep) % 256);
   });
-  draw_rgb({ x0: 0, y0: 256, r: 0, g: 0, b: 0 }, ([g, r, b]) => {
-    fill(r, g, b);
+  draw_rgb({ x0: 0, y0: 256 }, ([r, g, b]) => {
+    fill(r, g + bStep, b);
+    // fill(r, (g + bStep) % 256, b);
   });
-  draw_rgb({ x0: 256, y0: 256, r: 0, g: 0, b: 0 }, ([g, b, r]) => {
-    fill(r, g, b);
+  draw_rgb({ x0: 256, y0: 256 }, ([r, g, b]) => {
+    fill(r + bStep, g, b);
+    // fill((r + bStep) % 256, g, b);
   });
+  bStep += 1;
 }
-function draw_rgb({ x0, y0, r, g, b }, fillf) {
+function draw_rgb({ x0, y0 }, fillf) {
+  let r = 0;
+  let g = 0;
+  let b = 0;
   for (let y = 0; y < dimY; y++) {
     for (let x = 0; x < dimX; x++) {
-      // fill(g, r, b);
       fillf([r, g, b]);
       rect(x0 + x, y0 + y, 1, 1);
       r += 1;
