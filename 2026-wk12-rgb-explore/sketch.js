@@ -9,20 +9,16 @@ function setup() {
   background(0);
 }
 function draw() {
-  draw_rgb({ x0: 0, y0: 0, r: 0, g: 0, b: 0 }, (arg) => {
-    let [r, g, b] = arg;
+  draw_rgb({ x0: 0, y0: 0, r: 0, g: 0, b: 0 }, ([r, g, b]) => {
     fill(r, g, b);
   });
-  draw_rgb({ x0: 256, y0: 0, r: 0, g: 0, b: 0 }, (arg) => {
-    let [b, r, g] = arg;
+  draw_rgb({ x0: 256, y0: 0, r: 0, g: 0, b: 0 }, ([b, r, g]) => {
     fill(r, g, b);
   });
-  draw_rgb({ x0: 0, y0: 256, r: 0, g: 0, b: 0 }, (arg) => {
-    let [g, r, b] = arg;
+  draw_rgb({ x0: 0, y0: 256, r: 0, g: 0, b: 0 }, ([g, r, b]) => {
     fill(r, g, b);
   });
-  draw_rgb({ x0: 256, y0: 256, r: 0, g: 0, b: 0 }, (arg) => {
-    let [b, g, r] = arg;
+  draw_rgb({ x0: 256, y0: 256, r: 0, g: 0, b: 0 }, ([g, b, r]) => {
     fill(r, g, b);
   });
 }
@@ -46,7 +42,7 @@ function draw_rgb({ x0, y0, r, g, b }, fillf) {
       }
     }
   }
-  console.log('x0', x0, 'y0', y0, 'r=', r, ' g=', g, ' b=', b);
+  // console.log('x0', x0, 'y0', y0, 'r=', r, ' g=', g, ' b=', b);
 }
 
 // https://editor.p5js.org/jht1900/sketches/r1FHIxu0b
