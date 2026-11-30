@@ -49,7 +49,9 @@ function draw_spec(spec) {
           g = 0;
           b += 1;
           if (b > 255) {
-            b = spec.bStepBase;
+            spec.bStep = spec.bStepBase;
+            bStep = spec.bStepBase;
+            b = 0;
           }
         }
       }
