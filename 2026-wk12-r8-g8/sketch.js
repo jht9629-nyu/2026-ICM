@@ -13,6 +13,9 @@ function setup() {
   createCanvas(dimX * 2, dimY * 2);
   noStroke();
   background(0);
+  init_specs();
+}
+function init_specs() {
   for (let spec of specs) {
     spec.bStep = spec.bStepBase;
   }
