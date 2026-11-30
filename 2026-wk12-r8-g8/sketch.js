@@ -1,42 +1,42 @@
 //
-// 2026-wk12-rgb-explore
+// 2026-wk12-r8-g8
 
 let dimX = 256;
 let dimY = 256;
-let bSteps = [0, 64, 64 * 2, 64 * 3];
+let specs = [
+  { x0: 0, y0: 0, bStepBase: 0 },
+  { x0: 256, y0: 0, bStepBase: 64 },
+  { x0: 0, y0: 256, bStepBase: 64 * 2 },
+  { x0: 256, y0: 256, bStepBase: 64 * 3 },
+];
 function setup() {
   createCanvas(dimX * 2, dimY * 2);
   noStroke();
   background(0);
-}
-function draw() {
-  draw_rgb({ x0: 0, y0: 0 }, ([r, g, b]) => {
-    b = (b + bSteps[0]) % 255;
-    fill(r, g, b);
-  });
-  draw_rgb({ x0: 256, y0: 0 }, ([r, g, b]) => {
-    b = (b + bSteps[1]) % 255;
-    fill(r, g, b);
-  });
-  draw_rgb({ x0: 0, y0: 256 }, ([r, g, b]) => {
-    b = (b + bSteps[2]) % 255;
-    fill(r, g, b);
-  });
-  draw_rgb({ x0: 256, y0: 256 }, ([r, g, b]) => {
-    b = (b + bSteps[3]) % 255;
-    fill(r, g, b);
-  });
-  for (let index = 1; index < bSteps.length; index++) {
-    bSteps[index] += 1;
+  for (let spec of specs) {
+    spec.bStep = spec.bStepBase;
   }
 }
-function draw_rgb({ x0, y0 }, fillf) {
+function draw() {
+  for (let spec of specs) {
+    draw_spec(spec);
+  }
+  for (let spec of specs) {
+    spec.bStep += 1;
+    if (spec.bStep > 255) {
+      spec.bStep = spec.bStepBase;
+    }
+  }
+}
+function draw_spec(spec) {
+  let { x0, y0, bStep } = spec;
   let r = 0;
   let g = 0;
   let b = 0;
   for (let y = 0; y < dimY; y++) {
     for (let x = 0; x < dimX; x++) {
-      fillf([r, g, b]);
+      b = (b + bStep) % 255;
+      fill(r, g, b);
       rect(x0 + x, y0 + y, 1, 1);
       r += 1;
       if (r > 255) {
@@ -46,7 +46,7 @@ function draw_rgb({ x0, y0 }, fillf) {
           g = 0;
           b += 1;
           if (b > 255) {
-            b = 0;
+            b = spec.bStepBase;
           }
         }
       }
