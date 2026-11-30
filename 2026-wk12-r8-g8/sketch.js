@@ -16,8 +16,11 @@ function setup() {
   init_specs();
 }
 function init_specs() {
+  let index = 0;
   for (let spec of specs) {
     spec.bStep = spec.bStepBase;
+    spec.index = index;
+    index += 1;
   }
 }
 function draw() {
@@ -25,7 +28,9 @@ function draw() {
     draw_spec(spec);
   }
   for (let spec of specs) {
+    // if (spec.index) {
     spec.bStep += 1;
+    // }
     if (spec.bStep > 255) {
       spec.bStep = spec.bStepBase;
     }
@@ -38,8 +43,10 @@ function draw_spec(spec) {
   let b = 0;
   for (let y = 0; y < dimY; y++) {
     for (let x = 0; x < dimX; x++) {
-      b = (b + bStep) % 255;
-      fill(r, g, b);
+      let nb = (b + bStep) % 255;
+      fill(r, g, nb);
+      // fill(r, g, b);
+      // b = (b + bStep) % 255;
       rect(x0 + x, y0 + y, 1, 1);
       r += 1;
       if (r > 255) {
@@ -48,7 +55,12 @@ function draw_spec(spec) {
         if (g > 255) {
           g = 0;
           b += 1;
+          // if (spec.index == 0) {
+          //   console.log('b += 1', b, 'bStep', bStep, frameCount);
+          // }
+          // console.log('index', spec.index, 'b += 1', b, 'bStep', bStep);
           if (b > 255) {
+            console.log('index', spec.index, 'reset bStep', spec.bStep, 'bStepBase', spec.bStepBase);
             spec.bStep = spec.bStepBase;
             bStep = spec.bStepBase;
             b = 0;
