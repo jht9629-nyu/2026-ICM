@@ -1,0 +1,8 @@
+
+2026-12-01 15:32:14
+
+git command line to commit and push current changes
+
+git add -A
+git commit -m "windowWidth"
+git push
