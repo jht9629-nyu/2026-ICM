@@ -47,6 +47,12 @@ function init_specs() {
   for (let spec of specs) {
     spec.bStep = stepBase;
     spec.bStepBase = stepBase;
+    spec.bStepEnd = spec.bStepBase + bandSize;
+    if (256 - spec.bStepEnd < bandSize) {
+      // add little lift over on last one
+      console.log('little lift over', 256 - spec.bStepEnd);
+      spec.bStepEnd = 256;
+    }
     stepBase += bandSize;
     if (stepBase >= 255) {
       stepBase = 0;
@@ -57,39 +63,37 @@ function draw() {
   for (let spec of specs) {
     draw_spec(spec);
   }
-  for (let spec of specs) {
-    spec.bStep += 1;
-    if (spec.bStep >= spec.bStepBase + bandSize) {
-      spec.bStep = spec.bStepBase;
-      console.log('index', spec.index, 'reset bStep', spec.bStep, 'frameRate()', frameRate());
-    }
-  }
+  // for (let spec of specs) {
+  //   spec.bStep += 1;
+  //   if (spec.bStep >= spec.bStepBase + bandSize) {
+  //     spec.bStep = spec.bStepBase;
+  //     console.log('index', spec.index, 'reset bStep', spec.bStep, 'frameRate()', frameRate());
+  //   }
+  // }
 }
 function draw_spec(spec) {
-  let { x0, y0, bStep } = spec;
-  let r = 0;
-  let g = 0;
-  let b = 0;
-  // console.log('draw_spec() - x0', x0, 'y0', y0, 'bStep', bStep);
-  for (let y = 0; y < dimY; y++) {
-    for (let x = 0; x < dimX; x++) {
-      let nb = (b + bStep) % 255;
-      fill(r, g, nb);
-      rect(x0 + x, y0 + y, 1, 1);
-      r += 1;
-      if (r > 255) {
-        r = 0;
-        g += 1;
-        if (g > 255) {
-          g = 0;
-          b += 1;
-          if (b > 255) {
-            console.log('index', spec.index, 'reset b bStepBase', spec.bStepBase);
-            b = 0;
-          }
+  // draw one line
+  for (let x = 0; x < dimX; x++) {
+    let nb = (spec.b + spec.bStep) % 255;
+    fill(spec.r, spec.g, nb);
+    rect(spec.x0 + x, spec.y0 + spec.y, 1, 1);
+    spec.r += 1;
+    if (spec.r > 255) {
+      spec.r = 0;
+      spec.g += 1;
+      if (spec.g > 255) {
+        spec.g = 0;
+        spec.b += 1;
+        if (spec.b > 255) {
+          console.log('index', spec.index, 'reset b bStepBase', spec.bStepBase);
+          spec.b = 0;
         }
       }
     }
+  }
+  spec.y += 1;
+  if (spec.y >= dimY) {
+    spec.y = 0;
   }
   // console.log('x0', x0, 'y0', y0, 'r=', r, ' g=', g, ' b=', b);
 }
