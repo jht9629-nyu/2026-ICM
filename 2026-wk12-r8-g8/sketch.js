@@ -6,12 +6,16 @@ let dimY = 256;
 let specs = [
   // { x0: 0, y0: 0, bStepBase: 0 },
 ];
+let index = 0;
 let bandSize;
+let divBarSize = 4;
+let startTime;
 function setup() {
   createCanvas(windowWidth, windowHeight);
   // createCanvas(dimX * 2, dimY * 2);
   noStroke();
   background(0);
+  startTime = millis();
   init_specs();
 }
 function init_specs() {
@@ -28,6 +32,7 @@ function init_specs() {
     spec.b = 0;
     spec.x0 = x0;
     spec.y0 = y0;
+    spec.inverted = 0;
     spec.index = index;
     index += 1;
     x0 += dimX;
@@ -41,11 +46,10 @@ function init_specs() {
     }
   }
   bandSize = Math.floor(255 / specs.length);
-  console.log('init_specs: - specs.length', specs.length, 'bandSize', bandSize);
-  console.log('init_specs: specs.length * bandSize', specs.length * bandSize);
+  console.log('init_specs: - specs.length', specs.length, 'bandSize', bandSize, 'n*', specs.length * bandSize);
   let stepBase = 0;
   for (let spec of specs) {
-    spec.bStep = stepBase;
+    spec.b = stepBase;
     spec.bStepBase = stepBase;
     spec.bStepEnd = spec.bStepBase + bandSize;
     if (256 - spec.bStepEnd < bandSize) {
@@ -60,34 +64,74 @@ function init_specs() {
   }
 }
 function draw() {
-  for (let spec of specs) {
-    draw_spec(spec);
+  let spec = specs[index];
+  if (spec.completed) {
+    fill(0);
+    let h = divBarSize;
+    let y = spec.y0 + spec.y;
+    if (spec.y > dimY - divBarSize) {
+      h = dimY - spec.y;
+      // console.log('index', index, 'h', h);
+    }
+    rect(spec.x0, y, dimX, h);
   }
-  // for (let spec of specs) {
-  //   spec.bStep += 1;
-  //   if (spec.bStep >= spec.bStepBase + bandSize) {
-  //     spec.bStep = spec.bStepBase;
-  //     console.log('index', spec.index, 'reset bStep', spec.bStep, 'frameRate()', frameRate());
-  //   }
-  // }
+  draw_line(spec);
+  if (spec.y == 0) {
+    // pixel block completed
+    if (!spec.completed) {
+      spec.completed = 1;
+    } else {
+      spec.completed += 1;
+    }
+    spec.inverted ^= 1;
+    index = (index + 1) % specs.length;
+    if (index == 0) {
+      // Back at top left, next b
+      nextBase();
+    }
+  }
 }
-function draw_spec(spec) {
+function nextBase() {
+  for (let spec of specs) {
+    spec.b += 1;
+    if (spec.b >= spec.bStepEnd) {
+      spec.b = spec.bStepBase;
+      console.log('nextBase index', spec.index, 'reset b', spec.b, 'frameRate()', frameRate());
+      if (spec.index == specs.length - 1) {
+        let lapseSec = (millis() - startTime) / 1000;
+        console.log('lapseSec', lapseSec.toFixed(3));
+        startTime = millis();
+      }
+    }
+  }
+}
+function draw_line(spec) {
   // draw one line
   for (let x = 0; x < dimX; x++) {
-    let nb = (spec.b + spec.bStep) % 255;
-    fill(spec.r, spec.g, nb);
+    // let nb = (spec.b + spec.bStep) % 255;
+    let { r, g, b } = spec;
+    if (spec.inverted) {
+      r = 255 - r;
+      g = 255 - g;
+      b = 255 - b;
+    }
+    fill(r, g, b);
+    if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
+      console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate());
+    }
     rect(spec.x0 + x, spec.y0 + spec.y, 1, 1);
     spec.r += 1;
     if (spec.r > 255) {
       spec.r = 0;
       spec.g += 1;
       if (spec.g > 255) {
+        // console.log('index', spec.index, 'spec.g > 255');
         spec.g = 0;
-        spec.b += 1;
-        if (spec.b > 255) {
-          console.log('index', spec.index, 'reset b bStepBase', spec.bStepBase);
-          spec.b = 0;
-        }
+        // spec.b += 1;
+        // if (spec.b > 255) {
+        //   console.log('index', spec.index, 'reset b bStepBase', spec.bStepBase);
+        //   spec.b = 0;
+        // }
       }
     }
   }
