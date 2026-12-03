@@ -1,0 +1,68 @@
+
+2026-12-01 15:32:14
+
+git command line to commit and push current changes
+
+git add -A
+git commit -m "windowWidth"
+git push
+
+0.1
+
+in 2026-wk12-r8-g8
+using the p5js DOM functions
+add a slider that updates 
+current specs[index]
+spec.b with in the range
+spec.bStepBase 
+spec.bStepEnd 
+place slide below the last spec block
+also add dom elements to show current
+spec.b 
+spec.bStepBase 
+spec.bStepEnd 
+and a lapse time as tracked by startTime
+in factions of seconds if < 1 minutes,
+and factions of minutes if > 1 minute
+
+0.2
+
+last_rgb
+in 2026-wk12-r8-g8
+below the last spec block display last_rgb
+on one line:
+- a small color chip
+- hex color syntax string
+- rgb(r,g,b) string
+move slide to below number reporting
+below it dd button "FF" on next line 
+that sets last specs b value to 254
+
+0.3
+
+in 2026-wk12-r8-g8
+on same line as FF button
+display cycleCount and the last 5 lapseSec values
+in formatLapse format
+
+0.4
+
+in 2026-wk12-r8-g8
+at height 929, spec.length = 6
+but after a full cycle bCount is 275,
+expect it to be 256
+why?
+
+spread the remainder
+
+0.5
+
+progress bar based on bCount 
+drawn below last block
+3 pixels high
+background color is 255 - last_rgb
+bar is last_rgb recorded at x loc = bCount * 2
+push other ui down by 3 pixels
+
+move progress bar and ui down by 4 pixels
+for a space between last block and them

@@ -38,7 +38,7 @@ function setup() {
       }
     }
   }
-  console.log("r=" + r + " g=" + g + " b=" + b);
+  console.log('r=' + r + ' g=' + g + ' b=' + b);
 }
 
 // https://editor.p5js.org/jht1900/sketches/r1FHIxu0b
