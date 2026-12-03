@@ -189,3 +189,20 @@ I added the progress bar to [2026-wk12-r8-g8/sketch.js](2026-wk12-r8-g8/sketch.j
 - `init_specs` only checks that the blocks fit in the window, not the bar. If there are fewer than 3 px between the last row of blocks and the bottom of the window, part of the bar falls off the canvas. The UI div sits below the blocks too, so it may already be off-screen in that case.
 
 *Time: 25s · Cost: $0.2471 (input 8, output 2.3k, cache write 20.9k, cache read 170.5k) · session $0.2471*
+
+---
+
+## User (12/3/2026, 4:19:05 AM)
+
+```
+move progress bar and ui down by 4 pixels
+for a space between last block and them
+```
+
+## Assistant
+
+The progress bar and the UI now sit 4 pixels lower, leaving a gap below the last block. The gap is a new `progressGap = 4` variable, added to both the bar's y position in `draw_progress()` and the UI div's position. Nothing draws in that strip, so it stays the black background from `setup()`. I haven't run the sketch to check it.
+
+With the gap, the bar ends 7 px below the last block, so the earlier caveat about a short window is now 7 px instead of 3: if there's less space than that between the last row of blocks and the bottom of the window, part of the bar is cut off.
+
+*Time: 6s · Cost: $0.0413 (input 6, output 579, cache write 1.1k, cache read 103.1k) · session $0.2884*

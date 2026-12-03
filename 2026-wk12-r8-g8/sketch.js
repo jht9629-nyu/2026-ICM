@@ -17,9 +17,10 @@ let colorChip;
 let rgbSpan;
 let cycleCount = 0;
 let lapseHistory = []; // last 5 lapse times in ms
-let cycleSpan;
+// let cycleSpan;
 let bCount = 0;
 let progressBarH = 3;
+let progressGap = 4; // space between last block and progress bar + ui
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -38,7 +39,7 @@ function create_ui() {
   //   FF button
   let last = specs[specs.length - 1];
   let uiDiv = createDiv('');
-  uiDiv.position(0, last.y0 + dimY + progressBarH + 8);
+  uiDiv.position(0, last.y0 + dimY + progressGap + progressBarH + 8);
   uiDiv.style('color', 'white');
   uiDiv.style('font-family', 'monospace');
 
@@ -63,8 +64,8 @@ function create_ui() {
 
   let ffRow = createDiv('').parent(uiDiv);
   let ffButton = createButton('FF').parent(ffRow);
-  cycleSpan = createSpan('').parent(ffRow);
-  cycleSpan.style('margin-left', '8px');
+  // cycleSpan = createSpan('').parent(ffRow);
+  // cycleSpan.style('margin-left', '8px');
   ffButton.mousePressed(function () {
     index = specs.length - 1;
     specs[index].b = 254;
@@ -82,20 +83,12 @@ function update_ui() {
   bSlider.value(spec.b);
   let { r, g, b } = last_rgb;
   colorChip.style('background-color', `rgb(${r},${g},${b})`);
-  rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b}) ` + bCount);
-  cycleSpan.html(cycleCount + ' ' + lapseHistory.map(formatLapse).join(' '));
-  infoDiv.html(
-    '[' +
-      spec.index +
-      '](' +
-      spec.bStepBase +
-      ' ' +
-      spec.b +
-      ' ' +
-      spec.bStepEnd +
-      ') ' +
-      formatLapse(millis() - startTime),
-  );
+  let flap = formatLapse(millis() - startTime);
+  let lapseHist = lapseHistory.map(formatLapse).join(' ');
+  let str = '' + bCount + ' ' + cycleCount + ' ' + flap + ' ' + lapseHist;
+  rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b}) ` + str);
+  // cycleSpan.html();
+  infoDiv.html('[' + spec.index + '](' + spec.bStepBase + ' ' + spec.b + ' ' + spec.bStepEnd + ') ');
 }
 function formatLapse(ms) {
   let sec = ms / 1000;
@@ -183,7 +176,7 @@ function draw_progress() {
   // slots up to bCount keep their recorded last_rgb,
   // the rest of the bar is the inverse of last_rgb
   let last = specs[specs.length - 1];
-  let y = last.y0 + dimY;
+  let y = last.y0 + dimY + progressGap;
   let x = bCount * 2;
   let w = 256 * 2;
   let { r, g, b } = last_rgb;
