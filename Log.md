@@ -73,3 +73,26 @@ The controls now sit inside one wrapper div below the last block, instead of eac
 `last_rgb` is the colour of the last pixel drawn. For an inverted pass that means the inverted colour, not the spec's stored r, g, b.
 
 *Time: 19s · Cost: $0.1103 (input 10, output 1.9k, cache write 4.1k, cache read 203.0k) · session $0.3309*
+
+---
+
+## User (12/2/2026, 7:57:44 PM)
+
+```
+in 2026-wk12-r8-g8
+on same line as FF button
+display cycleCount and the last 5 lapseSec values
+in formatLapse format
+```
+
+## Assistant
+
+I added the cycle count and the last 5 lapse times to the right of the FF button in [sketch.js](2026-wk12-r8-g8/sketch.js). The file passes a syntax check, but I haven't run it in a browser.
+
+The line now reads like `[FF] 7 12.34s 12.29s 12.31s 12.40s 12.33s`, oldest time first.
+
+- **How the times are kept:** a new `lapseHistory` array keeps the last five lapse times. In `nextBase()`, when the last spec wraps, the time is added before `startTime` resets and the oldest entry is dropped once there are more than five.
+- **Format:** each time goes through `formatLapse`, so it shows in seconds under a minute and in minutes from a minute up.
+- **When it updates:** `update_ui()` refreshes the line every frame. Until the first cycle finishes, it shows only the count, `0`.
+
+*Time: 11s · Cost: $0.0756 (input 10, output 946, cache write 1.7k, cache read 216.0k) · session $0.4065*

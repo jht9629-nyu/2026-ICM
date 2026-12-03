@@ -15,6 +15,10 @@ let infoDiv;
 let last_rgb = { r: 0, g: 0, b: 0 };
 let colorChip;
 let rgbSpan;
+let cycleCount = 0;
+let lapseHistory = []; // last 5 lapse times in ms
+let cycleSpan;
+
 function setup() {
   createCanvas(windowWidth, windowHeight);
   // createCanvas(dimX * 2, dimY * 2);
@@ -55,9 +59,14 @@ function create_ui() {
     specs[index].b = bSlider.value();
   });
 
-  let ffButton = createButton('FF').parent(createDiv('').parent(uiDiv));
+  let ffRow = createDiv('').parent(uiDiv);
+  let ffButton = createButton('FF').parent(ffRow);
+  cycleSpan = createSpan('').parent(ffRow);
+  cycleSpan.style('margin-left', '8px');
   ffButton.mousePressed(function () {
-    specs[specs.length - 1].b = 254;
+    index = specs.length - 1;
+    specs[index].b = 254;
+    nextBase();
   });
 }
 function hex2(n) {
@@ -72,18 +81,16 @@ function update_ui() {
   let { r, g, b } = last_rgb;
   colorChip.style('background-color', `rgb(${r},${g},${b})`);
   rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b})`);
+  cycleSpan.html(cycleCount + ' ' + lapseHistory.map(formatLapse).join(' '));
   infoDiv.html(
     '[' +
       spec.index +
-      // ' b ' +
       '](' +
       spec.bStepBase +
       ' ' +
       spec.b +
       ' ' +
       spec.bStepEnd +
-      // ' bStepBase ' + spec.bStepBase +
-      // ' bStepEnd ' + spec.bStepEnd +
       ') ' +
       formatLapse(millis() - startTime),
   );
@@ -176,12 +183,18 @@ function nextBase() {
       spec.b = spec.bStepBase;
       console.log('nextBase index', spec.index, 'reset b', spec.b, 'frameRate()', frameRate().toFixed(1));
       if (spec.index == specs.length - 1) {
-        let lapseSec = (millis() - startTime) / 1000;
-        console.log('lapseSec', lapseSec.toFixed(3));
-        startTime = millis();
+        record_lapseSec();
       }
     }
   }
+}
+function record_lapseSec() {
+  let lapseSec = (millis() - startTime) / 1000;
+  console.log('lapseSec', lapseSec.toFixed(3));
+  lapseHistory.push(millis() - startTime);
+  if (lapseHistory.length > 5) lapseHistory.shift();
+  startTime = millis();
+  cycleCount += 1;
 }
 function draw_line(spec) {
   // draw one line

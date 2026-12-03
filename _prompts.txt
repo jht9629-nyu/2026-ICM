@@ -38,3 +38,9 @@ move slide to below number reporting
 below it dd button "FF" on next line 
 that sets last specs b value to 254
 
+0.3
+
+in 2026-wk12-r8-g8
+on same line as FF button
+display cycleCount and the last 5 lapseSec values
+in formatLapse format
