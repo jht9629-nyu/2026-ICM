@@ -12,7 +12,9 @@ let divBarSize = 4;
 let startTime;
 let bSlider;
 let infoDiv;
-let last_rgb = {};
+let last_rgb = { r: 0, g: 0, b: 0 };
+let colorChip;
+let rgbSpan;
 function setup() {
   createCanvas(windowWidth, windowHeight);
   // createCanvas(dimX * 2, dimY * 2);
@@ -23,21 +25,43 @@ function setup() {
   create_ui();
 }
 function create_ui() {
-  // place below the last spec block
+  // place below the last spec block, stacked top to bottom:
+  //   color chip + hex + rgb
+  //   number reporting
+  //   slider
+  //   FF button
   let last = specs[specs.length - 1];
-  let x = 0;
-  let y = last.y0 + dimY + 8;
+  let uiDiv = createDiv('');
+  uiDiv.position(0, last.y0 + dimY + 8);
+  uiDiv.style('color', 'white');
+  uiDiv.style('font-family', 'monospace');
+
+  let rgbRow = createDiv('').parent(uiDiv);
+  rgbRow.style('display', 'flex');
+  rgbRow.style('align-items', 'center');
+  rgbRow.style('gap', '8px');
+  colorChip = createDiv('').parent(rgbRow);
+  colorChip.size(16, 16);
+  colorChip.style('border', '1px solid gray');
+  rgbSpan = createSpan('').parent(rgbRow);
+
+  infoDiv = createDiv('').parent(uiDiv);
+
   let spec = specs[index];
-  bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1);
-  bSlider.position(x, y);
+  bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1).parent(uiDiv);
+  bSlider.style('display', 'block');
   bSlider.size(dimX);
   bSlider.input(function () {
     specs[index].b = bSlider.value();
   });
-  infoDiv = createDiv('');
-  infoDiv.position(x + dimX + 16, y);
-  infoDiv.style('color', 'white');
-  infoDiv.style('font-family', 'monospace');
+
+  let ffButton = createButton('FF').parent(createDiv('').parent(uiDiv));
+  ffButton.mousePressed(function () {
+    specs[specs.length - 1].b = 254;
+  });
+}
+function hex2(n) {
+  return n.toString(16).padStart(2, '0').toUpperCase();
 }
 function update_ui() {
   let spec = specs[index];
@@ -45,6 +69,9 @@ function update_ui() {
   bSlider.attribute('min', spec.bStepBase);
   bSlider.attribute('max', spec.bStepEnd - 1);
   bSlider.value(spec.b);
+  let { r, g, b } = last_rgb;
+  colorChip.style('background-color', `rgb(${r},${g},${b})`);
+  rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b})`);
   infoDiv.html(
     '[' +
       spec.index +
