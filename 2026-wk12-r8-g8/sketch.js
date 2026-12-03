@@ -130,22 +130,20 @@ function init_specs() {
       }
     }
   }
-  bandSize = Math.floor(255 / specs.length);
-  console.log('init_specs: - specs.length', specs.length, 'bandSize', bandSize, 'n*', specs.length * bandSize);
+  // spread 256 b values as evenly as possible:
+  // the last (256 % n) bands get one extra value,
+  // so the last spec has the widest band and its wrap ends the cycle
+  let n = specs.length;
+  bandSize = Math.floor(256 / n);
+  let extra = 256 % n;
+  console.log('init_specs: - specs.length', n, 'bandSize', bandSize, 'extra', extra);
   let stepBase = 0;
   for (let spec of specs) {
+    let size = bandSize + (spec.index >= n - extra ? 1 : 0);
     spec.b = stepBase;
     spec.bStepBase = stepBase;
-    spec.bStepEnd = spec.bStepBase + bandSize;
-    if (256 - spec.bStepEnd < bandSize) {
-      // add little lift over on last one
-      console.log('little lift over', 256 - spec.bStepEnd);
-      spec.bStepEnd = 256;
-    }
-    stepBase += bandSize;
-    if (stepBase >= 255) {
-      stepBase = 0;
-    }
+    spec.bStepEnd = stepBase + size;
+    stepBase += size;
   }
 }
 function draw() {
@@ -192,7 +190,7 @@ function nextBase() {
 }
 function record_lapseSec() {
   let lapseSec = (millis() - startTime) / 1000;
-  console.log('lapseSec', lapseSec.toFixed(3), 'bCount', bCount);
+  console.log('lapseSec', lapseSec.toFixed(3), formatLapse(lapseSec), 'bCount', bCount);
   lapseHistory.push(millis() - startTime);
   if (lapseHistory.length > 5) lapseHistory.shift();
   startTime = millis();
@@ -213,9 +211,9 @@ function draw_line(spec) {
       b = 255 - b;
     }
     fill(r, g, b);
-    if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
-      console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
-    }
+    // if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
+    //   console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
+    // }
     rect(spec.x0 + x, spec.y0 + spec.y, 1, 1);
     spec.r += 1;
     if (spec.r > 255) {
@@ -224,11 +222,6 @@ function draw_line(spec) {
       if (spec.g > 255) {
         // console.log('index', spec.index, 'spec.g > 255');
         spec.g = 0;
-        // spec.b += 1;
-        // if (spec.b > 255) {
-        //   console.log('index', spec.index, 'reset b bStepBase', spec.bStepBase);
-        //   spec.b = 0;
-        // }
       }
     }
   }

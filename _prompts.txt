@@ -44,3 +44,13 @@ in 2026-wk12-r8-g8
 on same line as FF button
 display cycleCount and the last 5 lapseSec values
 in formatLapse format
+
+0.4
+
+in 2026-wk12-r8-g8
+at height 929, spec.length = 6
+but after a full cycle bCount is 275,
+expect it to be 256
+why?
+
+spread the remainder

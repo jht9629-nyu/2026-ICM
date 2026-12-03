@@ -96,3 +96,68 @@ The line now reads like `[FF] 7 12.34s 12.29s 12.31s 12.40s 12.33s`, oldest time
 - **When it updates:** `update_ui()` refreshes the line every frame. Until the first cycle finishes, it shows only the count, `0`.
 
 *Time: 11s · Cost: $0.0756 (input 10, output 946, cache write 1.7k, cache read 216.0k) · session $0.4065*
+
+---
+
+## User (12/3/2026, 2:49:23 AM)
+
+```
+in 2026-wk12-r8-g8
+at height 929, spec.length = 6
+but after a full cycle bCount is 275,
+expect it to be 256
+why?
+```
+
+## Assistant
+
+The count you see is 275, but by your measure the cycle actually takes 276 block draws. Neither number matches 256, because each spec gets its own band of `b` values but all 6 specs step forward together.
+
+**The bands from `init_specs()` with 6 specs**
+- `bandSize = floor(255 / 6) = 42`
+- Specs 0–4 get 42 values each: 0–41, 42–83, 84–125, 126–167 and 168–209.
+- For spec 5, `256 - 252 = 4` is less than 42, so the "little lift over" stretches its end to 256. Its band is 210–255, which is 46 values.
+- 5 × 42 + 46 = 256. That's the 256 you expected, and it is the total number of distinct `b` values.
+
+**Why a cycle is longer than that**
+- `nextBase()` adds 1 to `b` for every spec at the same time, once per pass over all 6 blocks.
+- A cycle ends when spec 5 wraps, which takes 46 passes, because its band is the widest.
+- `bCount` goes up once per block drawn, so a cycle is 46 × 6 = **276** block draws.
+- Specs 0–4 wrap after 42 passes, then spend the last 4 passes repeating `b` values they have already drawn. That's 5 × 4 = **20** repeated blocks, and 276 − 256 = 20.
+
+**Why the screen shows 275**
+On the frame where the 276th block finishes, `record_lapseSec()` resets `bCount` to 0 before `update_ui()` runs. So 276 never appears on screen; the highest value shown is 275. The console line `lapseSec … bCount` logs the count before the reset, so it should read 276.
+
+**Can a cycle be exactly 256?**
+Only if the number of specs divides 256 (1, 2, 4, 8, …) and every band is the same size. With 6 specs the closest you can get is to spread the remainder: four bands of 43 and two of 42. The cycle then takes 43 passes × 6 = 258 draws, with only 2 repeated blocks instead of 20.
+
+I haven't changed any code. If you want, I can switch `init_specs()` to the even split.
+
+*Time: 25s · Cost: $0.2861 (input 6, output 2.2k, cache write 26.7k, cache read 142.6k) · session $0.6926*
+
+---
+
+## User (12/3/2026, 2:57:41 AM)
+
+```
+<ide_opened_file>The user opened the file /Users/jht2/Documents/projects/repos/2026-ICM/_prompts.txt in the IDE. This may or may not be related to the current task.</ide_opened_file>
+spread the remainder
+```
+
+## Assistant
+
+`init_specs()` in [sketch.js](2026-wk12-r8-g8/sketch.js) now splits the 256 `b` values into bands that differ in size by at most one. With 6 specs a cycle will take **258** block draws instead of 276. The bands below are the new code's output; I haven't run the sketch in a browser.
+
+I put the extra values on the **last** bands, not the first. A cycle still ends when the last spec wraps. If that spec had one of the smaller bands, it would wrap first and the cycle would be logged too early.
+
+Bands with 6 specs:
+```
+0-41  42-83  84-126  127-169  170-212  213-255
+```
+That's two bands of 42 and four of 43. A cycle takes 43 passes × 6 = 258 draws, so only 2 blocks repeat a `b` value.
+
+If the spec count divides 256 (1, 2, 4 or 8 specs), a cycle is exactly 256. With 3 specs it's 258, and with 12 it's 264.
+
+The old "little lift over" block and the `stepBase` wrap are gone, because the bands now always add up to exactly 256. As before, the highest `bCount` on screen will be one less than the true count, 257 here, because it resets in the same frame.
+
+*Time: 15s · Cost: $0.0923 (input 8, output 1.5k, cache write 3.5k, cache read 175.8k) · session $0.7849*
