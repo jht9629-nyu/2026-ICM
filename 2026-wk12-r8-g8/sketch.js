@@ -18,6 +18,7 @@ let rgbSpan;
 let cycleCount = 0;
 let lapseHistory = []; // last 5 lapse times in ms
 let cycleSpan;
+let bCount = 0;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -80,7 +81,7 @@ function update_ui() {
   bSlider.value(spec.b);
   let { r, g, b } = last_rgb;
   colorChip.style('background-color', `rgb(${r},${g},${b})`);
-  rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b})`);
+  rgbSpan.html('#' + hex2(r) + hex2(g) + hex2(b) + ` rgb(${r},${g},${b}) ` + bCount);
   cycleSpan.html(cycleCount + ' ' + lapseHistory.map(formatLapse).join(' '));
   infoDiv.html(
     '[' +
@@ -162,6 +163,7 @@ function draw() {
   draw_line(spec);
   if (spec.y == 0) {
     // pixel block completed
+    bCount += 1;
     if (!spec.completed) {
       spec.completed = 1;
     } else {
@@ -195,20 +197,21 @@ function record_lapseSec() {
   if (lapseHistory.length > 5) lapseHistory.shift();
   startTime = millis();
   cycleCount += 1;
+  bCount = 0;
 }
 function draw_line(spec) {
   // draw one line
   for (let x = 0; x < dimX; x++) {
     // let nb = (spec.b + spec.bStep) % 255;
     let { r, g, b } = spec;
+    last_rgb.r = r;
+    last_rgb.g = g;
+    last_rgb.b = b;
     if (spec.inverted) {
       r = 255 - r;
       g = 255 - g;
       b = 255 - b;
     }
-    last_rgb.r = r;
-    last_rgb.g = g;
-    last_rgb.b = b;
     fill(r, g, b);
     if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
       console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
