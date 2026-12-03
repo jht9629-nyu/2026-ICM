@@ -192,7 +192,7 @@ function nextBase() {
 }
 function record_lapseSec() {
   let lapseSec = (millis() - startTime) / 1000;
-  console.log('lapseSec', lapseSec.toFixed(3));
+  console.log('lapseSec', lapseSec.toFixed(3), 'bCount', bCount);
   lapseHistory.push(millis() - startTime);
   if (lapseHistory.length > 5) lapseHistory.shift();
   startTime = millis();
