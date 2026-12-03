@@ -161,3 +161,31 @@ If the spec count divides 256 (1, 2, 4 or 8 specs), a cycle is exactly 256. With
 The old "little lift over" block and the `stepBase` wrap are gone, because the bands now always add up to exactly 256. As before, the highest `bCount` on screen will be one less than the true count, 257 here, because it resets in the same frame.
 
 *Time: 15s · Cost: $0.0923 (input 8, output 1.5k, cache write 3.5k, cache read 175.8k) · session $0.7849*
+
+---
+
+## User (12/3/2026, 4:09:47 AM)
+
+```
+progress bar based on bCount 
+drawn below last block
+3 pixels high
+background color is 255 - last_rgb
+bar is last_rgb recorded at x loc = bCount * 2
+push other ui down by 3 pixels
+```
+
+## Assistant
+
+I added the progress bar to [2026-wk12-r8-g8/sketch.js](2026-wk12-r8-g8/sketch.js). I haven't run the sketch yet.
+
+- **Where it draws:** a new `draw_progress()` function runs every frame and draws a 3-pixel-high bar just below the last block, starting at y = `last.y0 + dimY`.
+- **How it fills:** the current block's slot is a 2-pixel-wide strip of `last_rgb` at x = `bCount * 2`. When `bCount` goes up, that strip keeps its final colour, so each finished block leaves its colour behind.
+- **Background:** everything to the right of the current slot is filled with `255 - last_rgb`, out to 512 px (256 slots × 2). When a cycle ends and `bCount` goes back to 0, this fill paints over the old strips, so the bar starts fresh.
+- **UI:** I added a `progressBarH = 3` variable and moved the UI div down by that amount.
+
+**Two limits:**
+- If the window is narrower than 512 px, the right end of the bar is cut off.
+- `init_specs` only checks that the blocks fit in the window, not the bar. If there are fewer than 3 px between the last row of blocks and the bottom of the window, part of the bar falls off the canvas. The UI div sits below the blocks too, so it may already be off-screen in that case.
+
+*Time: 25s · Cost: $0.2471 (input 8, output 2.3k, cache write 20.9k, cache read 170.5k) · session $0.2471*

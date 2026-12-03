@@ -19,6 +19,7 @@ let cycleCount = 0;
 let lapseHistory = []; // last 5 lapse times in ms
 let cycleSpan;
 let bCount = 0;
+let progressBarH = 3;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -37,7 +38,7 @@ function create_ui() {
   //   FF button
   let last = specs[specs.length - 1];
   let uiDiv = createDiv('');
-  uiDiv.position(0, last.y0 + dimY + 8);
+  uiDiv.position(0, last.y0 + dimY + progressBarH + 8);
   uiDiv.style('color', 'white');
   uiDiv.style('font-family', 'monospace');
 
@@ -174,7 +175,22 @@ function draw() {
       nextBase();
     }
   }
+  draw_progress();
   update_ui();
+}
+function draw_progress() {
+  // progress bar below the last block, one 2px slot per bCount
+  // slots up to bCount keep their recorded last_rgb,
+  // the rest of the bar is the inverse of last_rgb
+  let last = specs[specs.length - 1];
+  let y = last.y0 + dimY;
+  let x = bCount * 2;
+  let w = 256 * 2;
+  let { r, g, b } = last_rgb;
+  fill(255 - r, 255 - g, 255 - b);
+  rect(x + 2, y, w - (x + 2), progressBarH);
+  fill(r, g, b);
+  rect(x, y, 2, progressBarH);
 }
 function nextBase() {
   for (let spec of specs) {

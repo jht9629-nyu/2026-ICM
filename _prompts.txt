@@ -54,3 +54,15 @@ expect it to be 256
 why?
 
 spread the remainder
+
+0.5
+
+progress bar based on bCount 
+drawn below last block
+3 pixels high
+background color is 255 - last_rgb
+bar is last_rgb recorded at x loc = bCount * 2
+push other ui down by 3 pixels
+
+move progress bar and ui down by 4 pixels
+for a space between last block and them
