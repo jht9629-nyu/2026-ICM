@@ -71,6 +71,8 @@ function create_ui() {
     specs[index].b = 254;
     nextBase();
   });
+  // https://github.com/jht9629-nyu/2026-ICM
+  createSpan(' https://github.com/jht9629-nyu/2026-ICM').parent(ffRow);
 }
 function hex2(n) {
   return n.toString(16).padStart(2, '0').toUpperCase();
