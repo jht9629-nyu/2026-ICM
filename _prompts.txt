@@ -6,3 +6,25 @@ git command line to commit and push current changes
 git add -A
 git commit -m "windowWidth"
 git push
+
+0.1
+
+in 2026-wk12-r8-g8
+using the p5js DOM functions
+add a slider that updates 
+current specs[index]
+spec.b with in the range
+spec.bStepBase 
+spec.bStepEnd 
+place slide below the last spec block
+also add dom elements to show current
+spec.b 
+spec.bStepBase 
+spec.bStepEnd 
+and a lapse time as tracked by startTime
+in factions of seconds if < 1 minutes,
+and factions of minutes if > 1 minute
+
+0.2
+
+last_rgb

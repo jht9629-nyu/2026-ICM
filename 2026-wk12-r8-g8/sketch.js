@@ -10,6 +10,9 @@ let index = 0;
 let bandSize;
 let divBarSize = 4;
 let startTime;
+let bSlider;
+let infoDiv;
+let last_rgb = {};
 function setup() {
   createCanvas(windowWidth, windowHeight);
   // createCanvas(dimX * 2, dimY * 2);
@@ -17,6 +20,53 @@ function setup() {
   background(0);
   startTime = millis();
   init_specs();
+  create_ui();
+}
+function create_ui() {
+  // place below the last spec block
+  let last = specs[specs.length - 1];
+  let x = 0;
+  let y = last.y0 + dimY + 8;
+  let spec = specs[index];
+  bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1);
+  bSlider.position(x, y);
+  bSlider.size(dimX);
+  bSlider.input(function () {
+    specs[index].b = bSlider.value();
+  });
+  infoDiv = createDiv('');
+  infoDiv.position(x + dimX + 16, y);
+  infoDiv.style('color', 'white');
+  infoDiv.style('font-family', 'monospace');
+}
+function update_ui() {
+  let spec = specs[index];
+  // bStepEnd is exclusive: b resets when b >= bStepEnd
+  bSlider.attribute('min', spec.bStepBase);
+  bSlider.attribute('max', spec.bStepEnd - 1);
+  bSlider.value(spec.b);
+  infoDiv.html(
+    '[' +
+      spec.index +
+      // ' b ' +
+      '](' +
+      spec.bStepBase +
+      ' ' +
+      spec.b +
+      ' ' +
+      spec.bStepEnd +
+      // ' bStepBase ' + spec.bStepBase +
+      // ' bStepEnd ' + spec.bStepEnd +
+      ') ' +
+      formatLapse(millis() - startTime),
+  );
+}
+function formatLapse(ms) {
+  let sec = ms / 1000;
+  if (sec < 60) {
+    return sec.toFixed(2) + 's';
+  }
+  return (sec / 60).toFixed(2) + 'm';
 }
 function init_specs() {
   let index = 0;
@@ -90,13 +140,14 @@ function draw() {
       nextBase();
     }
   }
+  update_ui();
 }
 function nextBase() {
   for (let spec of specs) {
     spec.b += 1;
     if (spec.b >= spec.bStepEnd) {
       spec.b = spec.bStepBase;
-      console.log('nextBase index', spec.index, 'reset b', spec.b, 'frameRate()', frameRate());
+      console.log('nextBase index', spec.index, 'reset b', spec.b, 'frameRate()', frameRate().toFixed(1));
       if (spec.index == specs.length - 1) {
         let lapseSec = (millis() - startTime) / 1000;
         console.log('lapseSec', lapseSec.toFixed(3));
@@ -115,9 +166,12 @@ function draw_line(spec) {
       g = 255 - g;
       b = 255 - b;
     }
+    last_rgb.r = r;
+    last_rgb.g = g;
+    last_rgb.b = b;
     fill(r, g, b);
     if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
-      console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate());
+      console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
     }
     rect(spec.x0 + x, spec.y0 + spec.y, 1, 1);
     spec.r += 1;
