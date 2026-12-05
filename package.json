@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "Dev-only: p5 type definitions for VS Code autocompletion (keep version in sync with CDN script tags)",
+  "devDependencies": {
+    "p5": "2.3.4"
+  }
+}

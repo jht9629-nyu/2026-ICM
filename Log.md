@@ -264,3 +264,95 @@ I split [sketch.js](2026-wk12-r8-g8/sketch.js) in `2026-wk12-r8-g8` into four fi
 Nothing is committed yet.
 
 *Time: 19s · Cost: $0.2334 (input 10, output 1.9k, cache write 18.8k, cache read 224.2k) · session $0.2334*
+
+---
+
+## User (12/5/2026, 6:19:44 PM)
+
+```
+plan: enable autocompeletion on p5js library functions
+according to the version in 2026-wk12-r8-g8/index.html
+consult approached used here, which is dated,
+https://github.com/antiboredom/p5.vscode
+```
+
+## Assistant
+
+I checked how this could work. The sketch in [2026-wk12-r8-g8/index.html](2026-wk12-r8-g8/index.html#L5) loads **p5@2.3.4** and **p5.sound@0.4.2** from the CDN.
+
+## What I found
+
+- **p5 2.x includes its own type definitions.** The npm package for p5@2.3.4 contains `types/global.d.ts` (global-mode functions like `circle`, `createSlider`) and `types/p5.d.ts`. It also maps the import path `p5/global` to the global-mode file.
+- **p5.vscode is out of date.** It copies `@types/p5` into a `libraries/` folder and points a `jsconfig.json` at it. But `@types/p5` stops at 1.7.7, so it would suggest the p5 1.x API, which doesn't match these sketches.
+- **p5.sound@0.4.2 has no type definitions**, so its functions won't autocomplete.
+- **I tested the approach in a scratch folder.** I installed p5@2.3.4, added a `jsconfig.json` that loads `p5/global`, and ran the TypeScript checker on a small sketch. The p5 functions were recognized: it flagged `circle(1,2)` as missing an argument, which only happens if the 2.x definitions are loaded.
+
+## Plan (recommended: npm dev dependency at the repo root)
+
+1. **Add a root `package.json`** with p5 as a development-only dependency, pinned to the same version as the CDN tag:
+   ```json
+   { "private": true, "devDependencies": { "p5": "2.3.4" } }
+   ```
+   Then run `npm install`.
+2. **Add a root `jsconfig.json`** so every sketch folder gets the p5 globals:
+   ```json
+   {
+     "compilerOptions": {
+       "target": "ES2020",
+       "checkJs": false,
+       "types": ["p5/global"]
+     },
+     "include": ["**/*.js"],
+     "exclude": ["node_modules"]
+   }
+   ```
+   - With `checkJs` off you get autocomplete, hover docs and signature hints, but no red squiggles. Set it to `true` if you also want argument checking, which is what caught the `circle` error.
+   - p5 global names like `print` overlap with browser built-ins. That's harmless with `checkJs` off.
+3. **Add `node_modules/` to [.gitignore](.gitignore).** Anyone who clones the repo runs `npm install` once to get autocomplete.
+4. **Keep the version in sync.** When a sketch's CDN `<script>` tag changes version, change it in `package.json` too.
+5. **Check it works:** open `2026-wk12-r8-g8/a_sketch.js`, type `createSl`, and the suggestion should show the p5 2.x documentation.
+
+**Alternative (closer to p5.vscode):** copy the two `.d.ts` files into the repo (for example `.types/p5@2.3.4/`) and list them under `include` in `jsconfig.json`. Autocomplete then works without `npm install`, but it adds about 2 MB to git, and you'd update the files by hand for each p5 version.
+
+One limit of a root-level setup is that it gives every sketch folder the same p5 version. If an older sketch uses 1.x, give that folder its own `jsconfig.json`.
+
+Should I go ahead with the npm version?
+
+*Time: 39s · Cost: $0.2720 (input 12, output 3.5k, cache write 18.7k, cache read 262.0k) · session $0.2720*
+
+---
+
+## User (12/5/2026, 6:23:02 PM)
+
+```
+go ahead with the npm version
+```
+
+## Assistant
+
+Note: several wk10 sketches load p5 1.x, so they'll get 2.x suggestions too. I'll go ahead as planned and flag that at the end.
+
+The sketch files are picked up, but the p5 type files didn't show in the file list. Checking why:
+
+The default module resolution ignores the package's `exports` map. Setting `moduleResolution: "bundler"` fixes it:
+
+Autocomplete for p5 2.3.4 is now set up for the whole repo. I checked it with the TypeScript compiler, not in the VS Code editor itself.
+
+**What changed:**
+- [package.json](package.json): adds p5 2.3.4 as a development-only package, so it's used for editor hints and never loaded by the sketches. `npm install` has been run.
+- [jsconfig.json](jsconfig.json): tells VS Code to load p5's global-mode definitions for every `.js` file in the repo.
+- [.gitignore](.gitignore): adds `node_modules/`.
+
+**One change from the plan:** with the default settings, the `p5/global` definitions weren't found at all. Adding `"moduleResolution": "bundler"` to `jsconfig.json` fixed that.
+
+**How I checked it:** the compiler now loads both of p5's type files. With checking turned on, it raised no "unknown name" errors for p5 functions in the [2026-wk12-r8-g8](2026-wk12-r8-g8/) sketch files. To see it in the editor, open [a_sketch.js](2026-wk12-r8-g8/a_sketch.js) and type `createSl`. If no suggestions appear, run **TypeScript: Restart TS Server** from the command palette.
+
+**Things to know:**
+- **Older sketches get the wrong suggestions.** Six wk10 sketches load p5 1.x or 0.9.0 from the CDN, but they'll be offered the 2.x API. I can add a separate `jsconfig.json` for those folders if that matters.
+- **p5.sound still won't autocomplete,** because it has no type definitions.
+- **Every sketch folder shares one global scope.** If you turn on `checkJs`, variables like `dimX` that are declared in more than one folder show up as "redeclared" errors. With `checkJs` off, as it is now, you don't see these.
+- **After cloning, run `npm install`** to get autocomplete.
+
+Nothing is committed yet.
+
+*Time: 28s · Cost: $0.1338 (input 12, output 2.4k, cache write 4.4k, cache read 253.7k) · session $0.4058*

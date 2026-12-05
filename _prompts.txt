@@ -88,3 +88,9 @@ create_ui.sj - function create_ui, update_ui
     and other functions related to ui
 draw_line.js - function draw_line
 
+0.8
+
+plan: enable autocomplete on p5js library functions
+according to the version in 2026-wk12-r8-g8/index.html
+consult approached used here, which is dated,
+https://github.com/antiboredom/p5.vscode
