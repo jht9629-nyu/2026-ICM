@@ -228,3 +228,39 @@ The change is in [sketch.js:183-198](2026-wk12-r8-g8/sketch.js#L183-L198):
 The canvas is `windowWidth` wide, so a 256-slot bar on a narrow screen will have slots under 1px. On most screens each slot will be several pixels wide.
 
 *Time: 17s · Cost: $0.2183 (input 12, output 1.5k, cache write 17.0k, cache read 258.3k) · session $0.2183*
+
+---
+
+## User (12/5/2026, 2:41:59 PM)
+
+```
+in 2026-wk12-r8-g8 
+re-org functions into files:
+a_sketchs.js - functions draw, setup
+init.js - global variables and function init_specs
+create_ui.sj - function create_ui, update_ui 
+    and other functions related to ui
+draw_line.js - function draw_line
+```
+
+## Assistant
+
+I split [sketch.js](2026-wk12-r8-g8/sketch.js) in `2026-wk12-r8-g8` into four files and removed the original. I haven't opened the sketch in a browser. What I did check: each file parses, all 12 functions are present, and the code was copied over line for line, unchanged.
+
+| File | Contents |
+|---|---|
+| [init.js](2026-wk12-r8-g8/init.js) | all global variables, `init_specs`, `last_spec` |
+| [create_ui.js](2026-wk12-r8-g8/create_ui.js) | `create_ui`, `update_ui`, `formatLapse`, `hex2`, `draw_progress` |
+| [draw_line.js](2026-wk12-r8-g8/draw_line.js) | `draw_line` |
+| [a_sketch.js](2026-wk12-r8-g8/a_sketch.js) | `setup`, `draw`, `nextBase`, `record_lapseSec`, plus the version-history comments at the end |
+
+- **File names:** I read "a_sketchs.js" as a typo and named the file `a_sketch.js`. I also used `create_ui.js` where your note says `.sj`.
+- **Functions you didn't assign:**
+  - `last_spec` went into `init.js` because it reads `specs`.
+  - `hex2`, `formatLapse` and `draw_progress` went into `create_ui.js` because they display the color, timing and progress bar.
+  - `nextBase` and `record_lapseSec` stayed with `draw` because they move the sketch to the next blue value and the next cycle.
+- **[index.html](2026-wk12-r8-g8/index.html):** it now loads `init.js`, `create_ui.js`, `draw_line.js`, then `a_sketch.js`. `init.js` comes first because the other files use its globals.
+
+Nothing is committed yet.
+
+*Time: 19s · Cost: $0.2334 (input 10, output 1.9k, cache write 18.8k, cache read 224.2k) · session $0.2334*
