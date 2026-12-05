@@ -1,6 +1,7 @@
 let img;
 let rot = 0;
 let loc = { y: 0 };
+let running = 1;
 
 // Load the image and create a p5.Image object.
 async function setup() {
@@ -10,6 +11,7 @@ async function setup() {
 }
 
 function draw() {
+  if (!running) return;
   // draw_img();
   loadPixels();
   // for (let y = 0; y < height; y++) {
@@ -27,11 +29,17 @@ function draw() {
     }
   }
   // }
-  loc.y += 1;
-  if (loc.y >= height) {
-    loc.y = (loc.y + 1) % height;
+  loc.y = (loc.y + 1) % height;
+  if (loc.y == 0) {
+    running = 0;
+    rotateNext();
+    setTimeout(startRunning, 2 * 1000);
   }
   updatePixels();
+}
+
+function startRunning() {
+  running = 1;
 }
 
 function draw_img() {
@@ -40,6 +48,11 @@ function draw_img() {
 }
 
 function mousePressed() {
+  running ^= 1;
+  console.log('running', running);
+}
+
+function rotateNext() {
   loc.y = 0;
   rot = (rot + 1) % 4;
   console.log('rot', rot);
