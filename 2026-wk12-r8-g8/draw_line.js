@@ -3,8 +3,9 @@
 
 function draw_line(spec) {
   // draw one line
+  let x1, y1;
+  // spec.inverted = 0;
   for (let x = 0; x < dimX; x++) {
-    // let nb = (spec.b + spec.bStep) % 255;
     let { r, g, b } = spec;
     last_rgb.r = r;
     last_rgb.g = g;
@@ -15,10 +16,24 @@ function draw_line(spec) {
       b = 255 - b;
     }
     fill(r, g, b);
-    // if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
-    //   console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
-    // }
-    rect(offsetX + spec.x0 + x, spec.y0 + spec.y, 1, 1);
+    x1 = x;
+    y1 = spec.y;
+    if (yBlockIndex % 2 == 0) {
+      if (xBlockIndex % 2 == 0) {
+        // top left - rotate 270
+        x1 = spec.y;
+        y1 = dimY - x;
+      }
+    } else if (xBlockIndex % 2 == 0) {
+      // bottom left - rotate 180
+      x1 = dimX - x;
+      y1 = dimY - spec.y;
+    } else {
+      // bottom right - rotate 90
+      x1 = dimX - spec.y;
+      y1 = x;
+    }
+    rect(offsetX + spec.x0 + x1, spec.y0 + y1, 1, 1);
     spec.r += 1;
     if (spec.r > 255) {
       spec.r = 0;

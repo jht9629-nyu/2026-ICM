@@ -23,6 +23,10 @@ let bCount = 0;
 let progressBarH = 3;
 let progressGap = 4; // space between last block and progress bar + ui
 let offsetX = 0;
+let xBlockIndex = 0;
+let yBlockIndex = 0;
+let xBlockCount;
+let yBlockCount = 0;
 
 function init_specs() {
   let index = 0;
@@ -45,6 +49,10 @@ function init_specs() {
     if (x0 + dimX > width) {
       x0 = 0;
       y0 += dimY;
+      if (xBlockCount == undefined) {
+        xBlockCount = index;
+      }
+      yBlockCount += 1;
       if (y0 + dimY > height) {
         console.log('init_specs: - y0 >= height', y0, 'height', height);
         break;
