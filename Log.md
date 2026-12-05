@@ -356,3 +356,41 @@ Autocomplete for p5 2.3.4 is now set up for the whole repo. I checked it with th
 Nothing is committed yet.
 
 *Time: 28s · Cost: $0.1338 (input 12, output 2.4k, cache write 4.4k, cache read 253.7k) · session $0.4058*
+
+---
+
+## User (12/5/2026, 6:28:22 PM)
+
+```
+no suggestions appear
+no TypeScript: Restart TS Server in command palette
+```
+
+## Assistant
+
+That command only shows up when VS Code's built-in JavaScript/TypeScript support is running, so it may be turned off. I'll check your settings:
+
+Your settings don't mention JavaScript or TypeScript. Next I'll check whether the built-in extension is disabled, and which profile is active:
+
+Nothing is disabled globally. Next I'll check this workspace's own settings and the extension-host logs:
+
+The config works with TS 6.0.3 too, so the problem is on the editor side. I'll check whether this workspace is trusted:
+
+No trust problem shows up. One thing stands out: `samplavigne` is the publisher of the p5.vscode extension. I'll check which extensions are installed:
+
+I couldn't find anything wrong with the setup from here. With the TypeScript version that VS Code 1.148 uses (6.0.3), the config loads both p5 definition files and finds every p5 function in the r8-g8 sketch. The built-in JS/TS extension isn't disabled anywhere, and I found no sign the workspace is in Restricted Mode, though I couldn't confirm that from your files.
+
+**Why the Restart command is missing:** VS Code only lists **TypeScript: Restart TS Server** when a JavaScript or TypeScript file is the active editor. Your cursor was in `_prompts.txt`, so it was hidden. The JS/TS support may also not have attached to any file yet.
+
+**Steps to try:**
+1. Click into [2026-wk12-r8-g8/a_sketch.js](2026-wk12-r8-g8/a_sketch.js).
+2. Check the lower-right of the status bar. It should say **JavaScript**, with a `{}` icon next to it. If it says Plain Text, click it and choose JavaScript.
+3. With that file still focused, run **TypeScript: Restart TS Server** from the command palette. If it still isn't listed, run **Developer: Reload Window**, which is always available.
+4. Type `createSl` in the sketch. If no list pops up, press `Ctrl+Space` to open suggestions by hand.
+5. Hover over `{}` in the status bar. It should name `jsconfig.json` as the project. If it says the file isn't in a project, the editor isn't using the config.
+
+If it still doesn't work, open **View → Output** and choose **TypeScript** from the dropdown, then paste me what it shows.
+
+The old p5.vscode extension (`samplavigne.p5-vscode`) is installed. I don't expect it to cause this, but you can disable it now, since the npm setup replaces it.
+
+*Time: 54s · Cost: $0.3242 (input 26, output 5.0k, cache write 10.5k, cache read 702.3k) · session $0.7301*
