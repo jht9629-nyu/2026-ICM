@@ -159,7 +159,7 @@ function draw() {
       h = dimY - spec.y;
       // console.log('index', index, 'h', h);
     }
-    rect(spec.x0, y, dimX, h);
+    rect(offsetX + spec.x0, y, dimX, h);
   }
   draw_line(spec);
   if (spec.y == 0) {
@@ -181,18 +181,21 @@ function draw() {
   update_ui();
 }
 function draw_progress() {
-  // progress bar below the last block, one 2px slot per bCount
+  // progress bar below the last block, spans the width of the screen
+  // with one slot per bCount (256 slots)
   // slots up to bCount keep their recorded last_rgb,
   // the rest of the bar is the inverse of last_rgb
   let last = last_spec();
   let y = last.y0 + dimY + progressGap;
-  let x = bCount * 2;
-  let w = 256 * 2;
+  let slotW = width / 256;
+  // round slot edges to whole pixels so adjacent slots don't leave gaps
+  let x = floor(bCount * slotW);
+  let x1 = floor((bCount + 1) * slotW);
   let { r, g, b } = last_rgb;
   fill(255 - r, 255 - g, 255 - b);
-  rect(x + 2, y, w - (x + 2), progressBarH);
+  rect(x1, y, width - x1, progressBarH);
   fill(r, g, b);
-  rect(x, y, 2, progressBarH);
+  rect(x, y, x1 - x, progressBarH);
 }
 function nextBase() {
   for (let spec of specs) {

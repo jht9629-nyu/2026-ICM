@@ -206,3 +206,25 @@ The progress bar and the UI now sit 4 pixels lower, leaving a gap below the last
 With the gap, the bar ends 7 px below the last block, so the earlier caveat about a short window is now 7 px instead of 3: if there's less space than that between the last row of blocks and the bottom of the window, part of the bar is cut off.
 
 *Time: 6s · Cost: $0.0413 (input 6, output 579, cache write 1.1k, cache read 103.1k) · session $0.2884*
+
+---
+
+## User (12/5/2026, 2:30:21 PM)
+
+```
+in 2026-wk12-r8-g8 draw_progress
+scale the progress bar the width of the screen
+```
+
+## Assistant
+
+The progress bar in `draw_progress` now stretches across the full width of the screen instead of being fixed at 512px. I haven't run the sketch to see it.
+
+The change is in [sketch.js:183-198](2026-wk12-r8-g8/sketch.js#L183-L198):
+- **Slot width:** each of the 256 slots is now `width / 256` wide instead of a fixed 2px.
+- **No gaps:** slot edges are rounded down to whole pixels, so neighbouring slots meet cleanly even when the width doesn't divide evenly by 256.
+- **Rest of the bar:** the part past the current slot is still filled with the inverse colour, and now runs all the way to the right edge of the canvas.
+
+The canvas is `windowWidth` wide, so a 256-slot bar on a narrow screen will have slots under 1px. On most screens each slot will be several pixels wide.
+
+*Time: 17s · Cost: $0.2183 (input 12, output 1.5k, cache write 17.0k, cache read 258.3k) · session $0.2183*
