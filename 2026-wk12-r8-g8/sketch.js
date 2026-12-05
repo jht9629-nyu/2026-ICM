@@ -21,6 +21,7 @@ let lapseHistory = []; // last 5 lapse times in ms
 let bCount = 0;
 let progressBarH = 3;
 let progressGap = 4; // space between last block and progress bar + ui
+let offsetX = 0;
 
 function setup() {
   createCanvas(windowWidth, windowHeight);
@@ -37,7 +38,7 @@ function create_ui() {
   //   number reporting
   //   slider
   //   FF button
-  let last = specs[specs.length - 1];
+  let last = last_spec();
   let uiDiv = createDiv('');
   uiDiv.position(0, last.y0 + dimY + progressGap + progressBarH + 8);
   uiDiv.style('color', 'white');
@@ -53,7 +54,6 @@ function create_ui() {
   rgbSpan = createSpan('').parent(rgbRow);
 
   infoDiv = createDiv('').parent(uiDiv);
-
   let spec = specs[index];
   bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1).parent(uiDiv);
   bSlider.style('display', 'block');
@@ -73,6 +73,9 @@ function create_ui() {
   });
   // https://github.com/jht9629-nyu/2026-ICM
   createSpan(' https://github.com/jht9629-nyu/2026-ICM').parent(ffRow);
+}
+function last_spec() {
+  return specs[specs.length - 1];
 }
 function hex2(n) {
   return n.toString(16).padStart(2, '0').toUpperCase();
@@ -141,6 +144,10 @@ function init_specs() {
     spec.bStepEnd = stepBase + size;
     stepBase += size;
   }
+  let last = last_spec();
+  let w = last.x0 + dimX;
+  let diff = width - w;
+  offsetX = Math.floor(diff) / 2;
 }
 function draw() {
   let spec = specs[index];
@@ -177,7 +184,7 @@ function draw_progress() {
   // progress bar below the last block, one 2px slot per bCount
   // slots up to bCount keep their recorded last_rgb,
   // the rest of the bar is the inverse of last_rgb
-  let last = specs[specs.length - 1];
+  let last = last_spec();
   let y = last.y0 + dimY + progressGap;
   let x = bCount * 2;
   let w = 256 * 2;
@@ -225,7 +232,7 @@ function draw_line(spec) {
     // if (x == dimX - 1 && spec.y == dimY - 1 && spec.index == specs.length - 1) {
     //   console.log('corner rgb', spec.r, spec.g, spec.b, 'index', index, 'frameRate()', frameRate().toFixed(1));
     // }
-    rect(spec.x0 + x, spec.y0 + spec.y, 1, 1);
+    rect(offsetX + spec.x0 + x, spec.y0 + spec.y, 1, 1);
     spec.r += 1;
     if (spec.r > 255) {
       spec.r = 0;
