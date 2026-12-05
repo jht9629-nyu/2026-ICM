@@ -2,10 +2,12 @@ let img;
 let rot = 0;
 let loc = { y: 0 };
 let running = 1;
+let imgUrl = 'https://j4u2.com/dice/2026-12/IMG_8165-clock-draw-256.jpeg';
+// let imgUrl = 'IMG_8165-clock-draw-256.jpeg';
 
 // Load the image and create a p5.Image object.
 async function setup() {
-  img = await loadImage('IMG_8165-clock-draw-256.jpeg');
+  img = await loadImage(imgUrl);
   pixelDensity(1);
   createCanvas(256, 256);
 }
