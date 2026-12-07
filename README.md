@@ -8,6 +8,6 @@
 - [2026-wk12-r8-g8](./2026-wk12-r8-g8/index.html)
   - 16m pixels in ~20 minutes
   - shows every pixel possible: 256 \* 256 \* 256 = 16,777,216
-- [2026-wk13-clock-draw](./2026-wk13-clock-draw)
+- [2026-wk13-rotate90](./2026-wk13-rotate90)
 
 ![IMG_0067-DICE-maze](https://j4u2.com/dice/2019-12-30/IMG_0067-DICE-maze.PNG)
