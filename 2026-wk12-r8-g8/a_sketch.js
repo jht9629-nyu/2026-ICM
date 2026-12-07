@@ -12,16 +12,6 @@ function setup() {
 }
 function draw() {
   let spec = specs[index];
-  // if (spec.completed) {
-  // fill(0);
-  // let h = divBarSize;
-  // let y = spec.y0 + spec.y;
-  // if (spec.y > dimY - divBarSize) {
-  //   h = dimY - spec.y;
-  //   // console.log('index', index, 'h', h);
-  // }
-  // rect(offsetX + spec.x0, y, dimX, h);
-  // }
   draw_line(spec);
   if (spec.y == 0) {
     // pixel block completed
