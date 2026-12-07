@@ -22,14 +22,10 @@ function create_ui() {
   colorChip.style('border', '1px solid gray');
   rgbSpan = createSpan('').parent(rgbRow);
 
+  // https://github.com/jht9629-nyu/2026-ICM
+  createSpan(' https://github.com/jht9629-nyu/2026-ICM').parent(uiDiv);
+
   infoDiv = createDiv('').parent(uiDiv);
-  let spec = specs[index];
-  bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1).parent(uiDiv);
-  bSlider.style('display', 'block');
-  bSlider.size(dimX);
-  bSlider.input(function () {
-    specs[index].b = bSlider.value();
-  });
 
   let ffRow = createDiv('').parent(uiDiv);
   let ffButton = createButton('FF').parent(ffRow);
@@ -40,8 +36,14 @@ function create_ui() {
     specs[index].b = 254;
     nextBase();
   });
-  // https://github.com/jht9629-nyu/2026-ICM
-  createSpan(' https://github.com/jht9629-nyu/2026-ICM').parent(ffRow);
+
+  let spec = specs[index];
+  bSlider = createSlider(spec.bStepBase, spec.bStepEnd - 1, spec.b, 1).parent(ffRow);
+  bSlider.style('display', 'inline');
+  bSlider.size(dimX);
+  bSlider.input(function () {
+    specs[index].b = bSlider.value();
+  });
 }
 function update_ui() {
   let spec = specs[index];
