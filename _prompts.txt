@@ -100,7 +100,7 @@ no TypeScript: Restart TS Server in command palette
 
 works: Ctrl+Space to open suggestions by hand
 
-0.9
+0.9 2026-wk14-portraits
 
 create new folder 2026-wk14-portraits
 in create a javascript web app to play a list of
