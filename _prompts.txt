@@ -99,3 +99,26 @@ no suggestions appear
 no TypeScript: Restart TS Server in command palette
 
 works: Ctrl+Space to open suggestions by hand
+
+0.9
+
+create new folder 2026-wk14-portraits
+in create a javascript web app to play a list of
+sketches in an iframe with 10 second delay on each sketch
+in the lower right corner compute and display a qrcode
+that opens the url to the sketch in js editor
+the editor link for each sketch is in the comment for the sketch
+display url of sketch in screen bottom
+display count down timer as fraction of seconds, eg. 2.5sec
+at bottom of screen
+the list:
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Wangshu-Self-portrait-jALKxKDg8/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Jinsung-Week1-Self-Portrait-8DnvK2KJ3/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Bettina-Self-Portrait-_OoIg16hW/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Forward-Kindly-tachometer-k5gMTQ1qa/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Jerry-selfPortrait-NtUD9Qeez/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Angela-NO1S1J8QK/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Cora-week1-assignment-dyYw71ji1/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-qitong-ICM-week1-copy-znM3L9k37/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Fiona-Self-portrait-drawing-iNoAzmY6y/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Yuyao-Rattle-antelope-UfCQRl7DS/

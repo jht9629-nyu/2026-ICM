@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2026-wk14-portraits</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  </head>
+  <body>
+    <iframe
+      id="frame"
+      allow="camera; microphone; fullscreen; autoplay"
+    ></iframe>
+    <div id="qr">
+      <a id="qrLink" target="_blank"><div id="qrImg"></div></a>
+      <div id="qrLabel">open in editor</div>
+    </div>
+    <div id="bar">
+      <span id="index"></span>
+      <a id="url" target="_blank"></a>
+      <span id="timer"></span>
+    </div>
+    <script src="sketches.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

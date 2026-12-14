@@ -394,3 +394,87 @@ If it still doesn't work, open **View → Output** and choose **TypeScript** fro
 The old p5.vscode extension (`samplavigne.p5-vscode`) is installed. I don't expect it to cause this, but you can disable it now, since the npm setup replaces it.
 
 *Time: 54s · Cost: $0.3242 (input 26, output 5.0k, cache write 10.5k, cache read 702.3k) · session $0.7301*
+
+---
+
+## User (12/14/2026, 6:28:52 PM)
+
+```
+create new folder 2026-wk14-portraits
+in create a javascript web app to play a list of
+sketches in an iframe with 10 second delay on each sketch
+in the lower right corner compute and display a qrcode
+that opens the url to the sketch in js editor
+the editor link for each sketch is in the comment for the sketch
+display url of sketch in screen bottom
+display count down timer as fraction of seconds, eg. 2.5sec
+at bottom of screen
+```
+
+## Assistant
+
+
+
+*Time: 5s · Cost: $0.1646 (input 4, output 215, cache write 18.7k, cache read 52.3k) · session $0.1646*
+
+---
+
+## User (12/14/2026, 6:28:58 PM)
+
+```
+[Request interrupted by user]
+```
+
+## Assistant
+
+
+
+*Time: 17s · Cost: $0.0000 (input 0, output 0, cache write 0, cache read 0) · session $0.1646*
+
+---
+
+## User (12/14/2026, 6:29:15 PM)
+
+```
+create new folder 2026-wk14-portraits
+in create a javascript web app to play a list of
+sketches in an iframe with 10 second delay on each sketch
+in the lower right corner compute and display a qrcode
+that opens the url to the sketch in js editor
+the editor link for each sketch is in the comment for the sketch
+display url of sketch in screen bottom
+display count down timer as fraction of seconds, eg. 2.5sec
+at bottom of screen
+the list:
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Wangshu-Self-portrait-jALKxKDg8/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Jinsung-Week1-Self-Portrait-8DnvK2KJ3/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Bettina-Self-Portrait-_OoIg16hW/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Forward-Kindly-tachometer-k5gMTQ1qa/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Jerry-selfPortrait-NtUD9Qeez/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Angela-NO1S1J8QK/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Cora-week1-assignment-dyYw71ji1/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-qitong-ICM-week1-copy-znM3L9k37/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Fiona-Self-portrait-drawing-iNoAzmY6y/
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Yuyao-Rattle-antelope-UfCQRl7DS/
+```
+
+## Assistant
+
+I made the slideshow app in a new folder, [2026-wk14-portraits/](2026-wk14-portraits/). I haven't opened it in a browser yet. What I did check is that all 10 sketches have an editor link in their comment, and that the sketch site allows the app to fetch their code.
+
+- **[sketches.js](2026-wk14-portraits/sketches.js)** holds your list of 10 sketch URLs.
+- **[app.js](2026-wk14-portraits/app.js)** shows each sketch in a full-screen iframe for 10 seconds, then moves to the next one and starts over after the last.
+- **[index.html](2026-wk14-portraits/index.html)** and **[style.css](2026-wk14-portraits/style.css)** handle the page and layout.
+
+**How each screen looks:**
+- **QR code:** in the lower-right corner, made in the page. Scanning it opens the sketch in the p5 editor, and clicking it opens the same link.
+- **Bottom bar:** shows the sketch number (e.g. `3/10`), the sketch URL as a link, and a countdown like `2.5sec`.
+- **Editor link:** read at runtime from the first `// https://editor.p5js.org/...` comment in each sketch's `sketch.js`. If that fails, the app builds the link from the ID at the end of the folder name.
+
+**Decision for you:** each `sketch.js` comment has two editor links. The first is your copy (`jht9629-nyu/sketches/...`) and the third line is the student's original (e.g. `Wangshu11/sketches/0PidgekNc`). The QR code uses the first one. If you'd rather it point to the student's original, the fix is a one-line change to the pattern in `getEditorLink`.
+
+**Extras I added:** keyboard controls. → or Space goes to the next sketch, ← goes back, and `p` pauses or resumes. The iframe also allows camera and microphone, in case a sketch uses them.
+
+To run it, serve the folder (for example with VS Code Live Server) or open `index.html` in a browser.
+
+*Time: 47s · Cost: $0.2098 (input 12, output 5.4k, cache write 7.9k, cache read 196.3k) · session $0.3743*
