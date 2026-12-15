@@ -1,5 +1,7 @@
 //
 // 2026-wk12-rgb-explore
+// step thru rgb 8-bit color space
+// bStep - slow or buggy
 
 let dimX = 256;
 let dimY = 256;
@@ -14,16 +16,16 @@ function draw() {
     fill(r, g, b);
   });
   draw_rgb({ x0: 256, y0: 0 }, ([r, g, b]) => {
-    fill(r, g, b + bStep);
-    // fill(r, g, (b + bStep) % 256);
+    // fill(r, g, (b + bStep) % 25);
+    fill(r, g, (b + bStep) % 256);
   });
   draw_rgb({ x0: 0, y0: 256 }, ([r, g, b]) => {
-    fill(r, g + bStep, b);
-    // fill(r, (g + bStep) % 256, b);
+    // fill(r, g + bStep, b);
+    fill(r, (g + bStep) % 256, b);
   });
   draw_rgb({ x0: 256, y0: 256 }, ([r, g, b]) => {
-    fill(r + bStep, g, b);
-    // fill((r + bStep) % 256, g, b);
+    // fill(r + bStep, g, b);
+    fill((r + bStep) % 256, g, b);
   });
   bStep += 1;
 }
