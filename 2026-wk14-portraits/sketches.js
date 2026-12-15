@@ -12,4 +12,5 @@ const sketches = [
   'https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-qitong-ICM-week1-copy-znM3L9k37/',
   'https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Fiona-Self-portrait-drawing-iNoAzmY6y/',
   'https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Yuyao-Rattle-antelope-UfCQRl7DS/',
+  'https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Yijie-Self-Portrait-rf7SqOuup/',
 ];
