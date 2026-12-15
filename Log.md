@@ -478,3 +478,24 @@ I made the slideshow app in a new folder, [2026-wk14-portraits/](2026-wk14-portr
 To run it, serve the folder (for example with VS Code Live Server) or open `index.html` in a browser.
 
 *Time: 47s · Cost: $0.2098 (input 12, output 5.4k, cache write 7.9k, cache read 196.3k) · session $0.3743*
+
+---
+
+## User (12/15/2026, 10:22:10 AM)
+
+```
+in 2026-wk14-portraits
+change display of urlEl.textContent sketchUrl to reverse parts of the last path component
+eg:
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Wangshu-Self-portrait-jALKxKDg8/
+to: 
+jALKxKDg8 portrait Self Wangshu wk01 2026
+```
+
+## Assistant
+
+I changed [app.js:55-56](aa/2026-wk14-portraits/app.js#L55-L56) so the link text now shows the last part of the URL with its pieces reversed. For example, `2026-wk01-Wangshu-Self-portrait-jALKxKDg8` now shows as `jALKxKDg8 portrait Self Wangshu wk01 2026`. I haven't opened the page in a browser to check it.
+
+The link still points to the full sketch URL; only the visible text changed.
+
+*Time: 13s · Cost: $0.1989 (input 10, output 843, cache write 18.8k, cache read 158.3k) · session $0.1989*

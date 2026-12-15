@@ -52,7 +52,8 @@ async function show(index) {
   const sketchUrl = sketches[current];
   frame.src = sketchUrl;
   indexEl.textContent = `${current + 1}/${sketches.length}`;
-  urlEl.textContent = sketchUrl;
+  const lastPart = sketchUrl.split('/').filter(Boolean).pop();
+  urlEl.textContent = lastPart.split('-').reverse().join(' ');
   urlEl.href = sketchUrl;
   endTime = performance.now() + DELAY_SEC * 1000;
   pausedRemaining = DELAY_SEC * 1000;

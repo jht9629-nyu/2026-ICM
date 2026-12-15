@@ -122,3 +122,12 @@ https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Cora-wee
 https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-qitong-ICM-week1-copy-znM3L9k37/
 https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Fiona-Self-portrait-drawing-iNoAzmY6y/
 https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Yuyao-Rattle-antelope-UfCQRl7DS/
+
+0.10 reverse parts sketchUrl
+
+in 2026-wk14-portraits
+change display of urlEl.textContent sketchUrl to reverse parts of the last path component
+eg:
+https://jht9629-nyu.github.io/p5mirror-jht9629-nyu/p5projects/2026-wk01-Wangshu-Self-portrait-jALKxKDg8/
+to: 
+jALKxKDg8 portrait Self Wangshu wk01 2026
