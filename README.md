@@ -9,5 +9,9 @@
   - 16m pixels in ~20 minutes
   - shows every pixel possible: 256 \* 256 \* 256 = 16,777,216
 - [2026-wk13-rotate90](./2026-wk13-rotate90)
+  - rotate 90 degrees by coordinate mapping
+- [2026-wk14-portraits](./2026-wk14-portraits)
+  - Play each sketch in the iframe for a fixed time, then advance
+  - portraits from ICM 2026 section 1
 
 ![IMG_0067-DICE-maze](https://j4u2.com/dice/2019-12-30/IMG_0067-DICE-maze.PNG)

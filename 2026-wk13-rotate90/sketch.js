@@ -1,3 +1,4 @@
+// rotate 90 degrees by coordinate mapping
 let img;
 let rot = 0;
 let loc = { y: 0 };
